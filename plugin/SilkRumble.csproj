@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>SilkRumble</AssemblyName>
+    <RootNamespace>SilkRumble</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <!-- Change this if your game is installed somewhere else:
+         dotnet build -p:GameDir="/path/to/Hollow Knight Silksong" -->
+    <GameDir Condition="'$(GameDir)' == ''">$(HOME)/Library/Application Support/Steam/steamapps/common/Hollow Knight Silksong</GameDir>
+    <!-- The folder inside the .app that holds UnityEngine.dll etc. Check the .app name in Finder. -->
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)/Hollow Knight Silksong.app/Contents/Resources/Data/Managed</ManagedDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(GameDir)/BepInEx</BepInExDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(BepInExDir)/core/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExDir)/core/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- After building, copy the plugin and the native library into BepInEx/plugins/SilkRumble -->
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="Exists('$(BepInExDir)')">
+    <MakeDir Directories="$(BepInExDir)/plugins/SilkRumble" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)/plugins/SilkRumble" />
+    <Copy SourceFiles="../native/build/libSilkRumble.dylib" DestinationFolder="$(BepInExDir)/plugins/SilkRumble" Condition="Exists('../native/build/libSilkRumble.dylib')" />
+  </Target>
+
+</Project>
