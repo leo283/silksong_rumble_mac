@@ -33,22 +33,29 @@ grips separately. Expect a different feel than on Windows/PS5: on a DualSense, t
 actuators play a continuous buzz, not the classic motor rumble. Turn Steam Input off for
 the controller so the game sees the controller itself.
 
-## Build and install
+## Install (prebuilt)
 
-```sh
-sh native/build.sh                                     # arm64 dylib
-cd plugin && dotnet build -c Release                   # also copies both files into the game
-```
+Download `SilkRumble-vX.Y.Z-macOS.zip` from
+[Releases](https://github.com/leo283/silksong_rumble_mac/releases). It already contains
+BepInEx 5.4.23.6, so you don't need to install BepInEx separately.
 
-Files end up in `BepInEx/plugins/SilkRumble/` (`SilkRumble.dll`, `libSilkRumble.dylib`).
-If the game is elsewhere: `dotnet build -c Release -p:GameDir="/path/to/Hollow Knight Silksong"`.
+1. In Steam, right-click Silksong → Manage → **Browse local files**. This opens the game
+   folder, the one with `Hollow Knight Silksong.app` in it.
+2. Unzip the download and copy everything inside it (`BepInEx`, `run_bepinex.sh`,
+   `libdoorstop.dylib`, `changelog.txt`) into that folder, next to the `.app`.
+3. Set up the launch below.
+
+To uninstall, clear the launch options. You can also delete those files.
 
 ## Launch
 
-**From Steam (recommended):** Silksong → Properties → General → Launch Options:
+**From Steam (recommended):** the launch option needs the full path to `run_bepinex.sh`
+in your game folder. To copy it, hold Option and right-click `run_bepinex.sh` in Finder,
+then choose **Copy "run_bepinex.sh" as Pathname**. Then go to Silksong → Properties →
+General → Launch Options and enter the path in quotes, followed by `%command%`:
 
 ```
-"/Users/<you>/Library/Application Support/Steam/steamapps/common/Hollow Knight Silksong/run_bepinex.sh" %command%
+"<paste the path here>" %command%
 ```
 
 Then press Play as usual. Clear the launch options to play without mods.
@@ -56,6 +63,20 @@ Then press Play as usual. Clear the launch options to play without mods.
 **From Terminal:** Steam must be running, and the game folder needs a `steam_appid.txt`
 containing `1030300` (otherwise the game quits and Steam restarts it without mods).
 Then, from the game folder: `./run_bepinex.sh`.
+
+## Build from source
+
+Needs Xcode Command Line Tools (`swiftc`), the .NET SDK, and BepInEx already in the game
+folder (the release zip or an official BepInEx 5 macOS build).
+
+```sh
+sh native/build.sh                                     # arm64 dylib
+cd plugin && dotnet build -c Release                   # also copies both files into the game
+```
+
+Files end up in `BepInEx/plugins/SilkRumble/` (`SilkRumble.dll`, `libSilkRumble.dylib`).
+The build looks for the game in Steam's default library. If yours is elsewhere, pass
+`-p:GameDir="<your game folder>"` to `dotnet build`.
 
 ## Settings
 

@@ -41,3 +41,11 @@ Testing needs the game, BepInEx and a real controller; there are no automated te
   - `silkrumble_stop` is synchronous on purpose (called on quit and from `atexit`).
   - Launching from Terminal without `steam_appid.txt` (1030300) makes Steam restart the
     game without mods.
+
+## Releases
+
+The release zip is meant to be unzipped into the game folder (next to the `.app`):
+`run_bepinex.sh`, `libdoorstop.dylib`, `changelog.txt`, `BepInEx/core/` (BepInEx
+5.4.23.6, MIT license in `BepInEx/LICENSE-BepInEx.txt`) and
+`BepInEx/plugins/SilkRumble/{SilkRumble.dll,libSilkRumble.dylib}`. Don't include
+`BepInEx/config`, `cache`, logs, `steam_appid.txt` or anything with a user's path in it.
